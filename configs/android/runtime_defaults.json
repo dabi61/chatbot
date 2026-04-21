@@ -5,10 +5,14 @@
   "parse_flow": [
     "strict",
     "soft_repair",
+    "canonicalize_final_output",
     "reformat_once",
     "reply_only_fallback",
     "controlled_error"
   ],
+  "canonicalization": {
+    "recompute_total_score_from_scores": true
+  },
   "fallback_payload": {
     "source": "fallback",
     "reason": "parse_failure"

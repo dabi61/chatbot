@@ -1,0 +1,245 @@
+{
+  "version": "android_benchmark_v1",
+  "threshold_profile": "default_v1",
+  "notes": "Replace placeholder device names and null metrics with real Android benchmark results before running evaluate_benchmark_results.py.",
+  "devices": [
+    {
+      "device_name": "target_device_1",
+      "selected_for_gate": true,
+      "quantization": "Q4_balanced_placeholder",
+      "notes": "Example: Samsung S23 / Pixel 8. Fill aggregate from real runs on-device.",
+      "aggregate": {
+        "parse_pass_rate": null,
+        "reply_only_fallback_rate": null,
+        "controlled_error_rate": null,
+        "first_load_time_ms": null,
+        "first_token_latency_ms": null,
+        "end_to_end_latency_ms": null,
+        "peak_ram_mb": null,
+        "temperature_delta_c": null,
+        "battery_delta_percent": null
+      },
+      "cases": [
+        {
+          "category": "ambiguous",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "ambiguous",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "reply_after_delay",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "reply_after_delay",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "dry_low_effort",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "dry_low_effort",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "light_flirt",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "light_flirt",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "overthinking",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "overthinking",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "device_name": "target_device_2",
+      "selected_for_gate": true,
+      "quantization": "Q4_balanced_placeholder",
+      "notes": "Second target device for internal beta gate. Fill from real runs.",
+      "aggregate": {
+        "parse_pass_rate": null,
+        "reply_only_fallback_rate": null,
+        "controlled_error_rate": null,
+        "first_load_time_ms": null,
+        "first_token_latency_ms": null,
+        "end_to_end_latency_ms": null,
+        "peak_ram_mb": null,
+        "temperature_delta_c": null,
+        "battery_delta_percent": null
+      },
+      "cases": [
+        {
+          "category": "ambiguous",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "ambiguous",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "reply_after_delay",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "reply_after_delay",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "dry_low_effort",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "dry_low_effort",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "light_flirt",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "light_flirt",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "overthinking",
+          "mode": "pass1_only",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        },
+        {
+          "category": "overthinking",
+          "mode": "pass1_and_pass2",
+          "parse_pass": null,
+          "reply_only_fallback_used": null,
+          "controlled_error": null,
+          "first_token_latency_ms": null,
+          "end_to_end_latency_ms": null,
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}

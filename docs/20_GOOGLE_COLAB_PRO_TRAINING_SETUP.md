@@ -166,6 +166,7 @@ If these are missing, the run should not be treated as reproducible.
 - saving the checkpoint but not saving summary artifacts
 - changing prompts without changing `prompt_version`
 - ending the Colab session before writing artifacts to Drive
+- calling a separate `trainer.evaluate()` after `trainer.train()` in a notebook without removing `NotebookProgressCallback` first; this can raise `on_train_begin must be called before on_evaluate`
 
 ## 10. Acceptance Criteria
 

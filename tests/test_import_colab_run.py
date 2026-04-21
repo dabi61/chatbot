@@ -51,6 +51,13 @@ class ImportColabRunTests(unittest.TestCase):
             self.assertTrue((run_dir / "sample_outputs.json").exists())
             self.assertTrue((run_dir / "trainer_log_history.json").exists())
             self.assertTrue((run_dir / "manifest.json").exists())
+            self.assertTrue((run_dir / "sample_output_eval_summary.json").exists())
+            self.assertTrue((run_dir / "sample_output_eval_summary.md").exists())
+            self.assertTrue((run_dir / "runtime_eval_results.json").exists())
+            self.assertTrue((run_dir / "runtime_eval_summary.json").exists())
+            self.assertTrue((run_dir / "runtime_eval_summary.md").exists())
+            self.assertTrue((run_dir / "promotion_gate.json").exists())
+            self.assertTrue((run_dir / "promotion_gate.md").exists())
 
             manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual("google_colab_pro", manifest["execution_target"])
@@ -60,6 +67,9 @@ class ImportColabRunTests(unittest.TestCase):
             content = out_path.read_text(encoding="utf-8")
             self.assertIn("Training Run Summary: sft_v1_demo", content)
             self.assertIn("train_loss", content)
+            self.assertIn("Sample Output Eval", content)
+            self.assertIn("Runtime Eval", content)
+            self.assertIn("Promotion Gate", content)
 
 
 if __name__ == "__main__":

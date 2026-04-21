@@ -58,12 +58,20 @@ python scripts/inference/validate_json_output.py --kind input --file path\to\inp
 python scripts/inference/validate_json_output.py --kind pass1 --file path\to\pass1.json
 python scripts/inference/validate_json_output.py --kind pass2 --file path\to\pass2.json
 python scripts/inference/validate_json_output.py --kind final --file path\to\final.json
+python scripts/inference/canonicalize_final_output.py --file path\to\final.json --out path\to\final_canonical.json --validate
+python scripts/inference/validate_json_output.py --kind final --file path\to\final.json --mode strict
 ```
+
+`validate_json_output.py` modes:
+- `runtime`: default. Canonicalizes final output first, then validates by JSON Schema. This matches the runtime parse flow.
+- `schema`: validates by JSON Schema only, with no canonicalization.
+- `strict`: uses the repo's taxonomy-aware Python validators. Useful for data audits and tighter offline checks.
 
 Merge pass outputs:
 
 ```powershell
 python scripts/inference/merge_pass_outputs.py --pass1 path\to\pass1.json --pass2 path\to\pass2.json --out path\to\final.json
+python scripts/inference/process_runtime_output.py --input path\to\raw_output.txt --out path\to\runtime_result.json
 ```
 
 Build and validate datasets:
@@ -96,6 +104,18 @@ python scripts/training/prepare_colab_bundle.py
 python scripts/training/prepare_colab_bundle.py --include-preference
 python scripts/training/import_colab_run.py --summary path\to\run_summary.json --sample-outputs path\to\sample_outputs.json --trainer-log path\to\trainer_log_history.json
 python scripts/training/render_training_summary.py --run-dir runs\training\<run_name>
+```
+
+Build the contract-only SFT dataset variant:
+
+```powershell
+python scripts/data/build_sft_dataset.py --variant contract_only --out-dir data\sft_contract_only
+```
+
+Build the schema-forced SFT dataset variant:
+
+```powershell
+python scripts/data/build_sft_dataset.py --variant contract_only --prompt-file configs\prompts\baseline_schema_forced_v1.txt --out-dir data\sft_schema_forced
 ```
 
 Run tests:

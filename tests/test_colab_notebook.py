@@ -18,6 +18,10 @@ class ColabNotebookTests(unittest.TestCase):
         self.assertIn("prepare_colab_bundle.py", joined)
         self.assertIn("SFTTrainer", joined)
         self.assertIn("artifact_manifest", joined)
+        self.assertIn("valid_final_contract", joined)
+        self.assertIn("generated_ids", joined)
+        self.assertIn("sample_max_new_tokens", joined)
+        self.assertIn("generation_max_new_tokens", joined)
 
 
 if __name__ == "__main__":

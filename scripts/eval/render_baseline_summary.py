@@ -14,46 +14,52 @@ def render_summary(summary: dict, title: str, is_mock_run: bool) -> str:
     if is_mock_run:
         lines.extend(
             [
-                "> Đây là mock baseline run dùng gold outputs từ reviewed set, không phải output từ model thật.",
+                "> Day la mock baseline run dung gold outputs tu reviewed set, khong phai output tu model that.",
                 "",
             ]
         )
     lines.extend(
         [
-            "## Kết quả chính",
+            "## Ket Qua Chinh",
             "",
+            f"- validation_mode: `{summary.get('validation_mode', 'strict')}`",
             f"- prediction_count: `{summary.get('prediction_count', 0)}`",
             f"- json_valid_count: `{summary.get('json_valid_count', 0)}`",
             f"- json_valid_rate: `{summary.get('json_valid_rate', 0.0)}`",
+            f"- strict_valid_count: `{summary.get('strict_valid_count', 0)}`",
+            f"- strict_valid_rate: `{summary.get('strict_valid_rate', 0.0)}`",
+            f"- canonicalized_count: `{summary.get('canonicalized_count', 0)}`",
+            f"- canonicalized_rate: `{summary.get('canonicalized_rate', 0.0)}`",
             f"- formula_match_count: `{summary.get('formula_match_count', 0)}`",
             f"- formula_match_rate: `{summary.get('formula_match_rate', 0.0)}`",
             f"- best_reply_match_count: `{summary.get('best_reply_match_count', 0)}`",
             f"- best_reply_match_rate: `{summary.get('best_reply_match_rate', 0.0)}`",
             "",
-            "## Diễn giải",
+            "## Dien Giai",
             "",
         ]
     )
     if is_mock_run:
         lines.extend(
             [
-                "- Mục tiêu của run này là kiểm tra pipeline baseline và scoring artifacts, không phải đo chất lượng model.",
-                "- Nếu các tỷ lệ đều cao, điều đó xác nhận contract, validator và scoring flow đang khớp nhau.",
-                "- Cần thay mock predictions bằng output từ model thật trước khi dùng run này để ra quyết định về training.",
+                "- Muc tieu cua run nay la kiem tra pipeline baseline va scoring artifacts, khong phai do chat luong model.",
+                "- Neu cac ty le deu cao, dieu do xac nhan contract, validator va scoring flow dang khop nhau.",
+                "- Can thay mock predictions bang output tu model that truoc khi dung run nay de ra quyet dinh ve training.",
             ]
         )
     else:
         lines.extend(
             [
-                "- Dùng file này để ghi nhận chất lượng baseline thực tế của model.",
-                "- Hãy đọc cùng `baseline_eval_v1.csv` và `error_analysis_v1.md` để quyết định bước train tiếp theo.",
+                "- Json_valid_count phan anh runtime validation sau canonicalization, gan voi behavior san pham hon.",
+                "- Strict_valid_count giu lai de biet output nao van fail validator taxonomy-aware khi audit offline.",
+                "- Canonicalized_count cho biet co bao nhieu outputs can engineering fix nho truoc khi vao runtime contract cuoi.",
             ]
         )
-    lines.extend(["", "## Việc tiếp theo", ""])
+    lines.extend(["", "## Viec Tiep Theo", ""])
     if is_mock_run:
-        lines.append("- Khi có model runner thật, chạy lại baseline trên cùng requests.jsonl và ghi đè artifacts mock này.")
+        lines.append("- Khi co model runner that, chay lai baseline tren cung requests.jsonl va ghi de artifacts mock nay.")
     else:
-        lines.append("- Gom lỗi chính thành format / analysis / generation / ranking trước khi vào SFT.")
+        lines.append("- Gom loi chinh thanh format / analysis / generation / ranking truoc khi vao SFT.")
     lines.append("")
     return "\n".join(lines)
 

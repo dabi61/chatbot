@@ -23,7 +23,13 @@ class PrepareColabBundleTests(unittest.TestCase):
             with zipfile.ZipFile(output, "r") as zf:
                 names = set(zf.namelist())
                 self.assertIn("bundle_manifest.json", names)
+                self.assertIn("configs/schemas/final_output.schema.json", names)
                 self.assertIn("configs/training/sft_v1.yaml", names)
+                self.assertIn("configs/training/sft_v1_contract_only.yaml", names)
+                self.assertIn("configs/training/sft_v1_schema_forced.yaml", names)
+                self.assertIn("configs/prompts/baseline_schema_forced_v1.txt", names)
+                self.assertIn("data/sft_contract_only/train.jsonl", names)
+                self.assertIn("data/sft_schema_forced/train.jsonl", names)
                 self.assertIn("notebooks/colab_sft_unsloth_bootstrap.ipynb", names)
                 manifest = json.loads(zf.read("bundle_manifest.json").decode("utf-8"))
                 self.assertEqual("google_colab_pro", manifest["execution_target"])

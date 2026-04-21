@@ -88,6 +88,7 @@ CASE_CATEGORIES = {
     "avoid_overinvesting",
     "mixed_signals",
 }
+SCORE_KEYS = ("relevance", "personal_fit", "naturalness", "tone_fit")
 
 
 def compute_total_score(scores: dict) -> float:
@@ -98,6 +99,34 @@ def compute_total_score(scores: dict) -> float:
         + 0.10 * scores["tone_fit"]
     )
     return round(total, 2)
+
+
+def _has_complete_numeric_scores(scores: dict) -> bool:
+    return isinstance(scores, dict) and all(
+        isinstance(scores.get(key), int) and 1 <= scores[key] <= 10 for key in SCORE_KEYS
+    )
+
+
+def canonicalize_final_output(payload: dict) -> tuple[dict, list[str]]:
+    data = deepcopy(payload)
+    changes: list[str] = []
+    options = data.get("options")
+    if isinstance(options, list):
+        for index, option in enumerate(options):
+            if not isinstance(option, dict):
+                continue
+            scores = option.get("scores")
+            if not _has_complete_numeric_scores(scores):
+                continue
+            expected = compute_total_score(scores)
+            current = option.get("total_score")
+            if current != expected:
+                option["total_score"] = expected
+                if current is None:
+                    changes.append(f"options[{index}].total_score backfilled to {expected}")
+                else:
+                    changes.append(f"options[{index}].total_score normalized from {current} to {expected}")
+    return data, changes
 
 
 def normalize_inference_input(payload: dict) -> dict:
@@ -193,7 +222,7 @@ def _validate_scores(scores: dict, index: int, errors: list[str]) -> None:
     _require(isinstance(scores, dict), f"options[{index}].scores must be an object", errors)
     if not isinstance(scores, dict):
         return
-    for key in ("relevance", "personal_fit", "naturalness", "tone_fit"):
+    for key in SCORE_KEYS:
         value = scores.get(key)
         _require(isinstance(value, int) and 1 <= value <= 10, f"options[{index}].scores.{key} must be an integer in [1, 10]", errors)
 

@@ -9,6 +9,9 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from _lib.files import REPO_ROOT, read_json, write_json  # noqa: E402
+from training.evaluate_promotion_gate import evaluate_promotion_gate  # noqa: E402
+from training.evaluate_runtime_outputs import evaluate_runtime_outputs_file  # noqa: E402
+from training.evaluate_sample_outputs import evaluate_sample_outputs_file  # noqa: E402
 
 
 REQUIRED_SUMMARY_KEYS = {
@@ -70,6 +73,35 @@ def import_colab_run(
         "sample_outputs": str(sample_outputs_dest),
         "trainer_log_history": str(trainer_log_dest),
     }
+
+    sample_eval_json = run_dir / "sample_output_eval_summary.json"
+    sample_eval_md = run_dir / "sample_output_eval_summary.md"
+    evaluate_sample_outputs_file(
+        sample_outputs_path=sample_outputs_dest,
+        reviewed_dir=REPO_ROOT / "data" / "reviewed",
+        out_json=sample_eval_json,
+        out_md=sample_eval_md,
+    )
+    imported_files["sample_output_eval_summary"] = str(sample_eval_json)
+    imported_files["sample_output_eval_markdown"] = str(sample_eval_md)
+
+    runtime_eval_results = run_dir / "runtime_eval_results.json"
+    runtime_eval_summary_json = run_dir / "runtime_eval_summary.json"
+    runtime_eval_summary_md = run_dir / "runtime_eval_summary.md"
+    evaluate_runtime_outputs_file(
+        sample_outputs_path=sample_outputs_dest,
+        runtime_defaults_path=REPO_ROOT / "configs" / "android" / "runtime_defaults.json",
+        out_results_json=runtime_eval_results,
+        out_summary_json=runtime_eval_summary_json,
+        out_summary_md=runtime_eval_summary_md,
+    )
+    imported_files["runtime_eval_results"] = str(runtime_eval_results)
+    imported_files["runtime_eval_summary"] = str(runtime_eval_summary_json)
+    imported_files["runtime_eval_markdown"] = str(runtime_eval_summary_md)
+
+    promotion_gate_json, promotion_gate_md = evaluate_promotion_gate(run_dir)
+    imported_files["promotion_gate"] = str(promotion_gate_json)
+    imported_files["promotion_gate_markdown"] = str(promotion_gate_md)
 
     if artifact_manifest_path:
         artifact_dest = run_dir / "artifact_manifest.json"

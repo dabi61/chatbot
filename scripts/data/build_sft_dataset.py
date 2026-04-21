@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from _lib.contracts import validate_reviewed_sample  # noqa: E402
-from _lib.files import REPO_ROOT, iter_json_files, read_json, read_text, stable_split, write_jsonl  # noqa: E402
+from _lib.files import REPO_ROOT, read_json, read_text, stable_split, write_jsonl  # noqa: E402
 
 
 def load_approved_samples(reviewed_dir: Path) -> list[dict]:
@@ -96,7 +96,7 @@ def ranking_only_record(sample: dict, system_prompt: str, split: str) -> dict:
     }
 
 
-def build_records(samples: list[dict], system_prompt: str, seed: int) -> dict[str, list[dict]]:
+def build_records(samples: list[dict], system_prompt: str, seed: int, variant: str) -> dict[str, list[dict]]:
     rng = random.Random(seed)
     buckets: dict[str, list[dict]] = {"train": [], "val": [], "test": []}
     grouped: dict[str, list[dict]] = {"train": [], "val": [], "test": []}
@@ -106,6 +106,8 @@ def build_records(samples: list[dict], system_prompt: str, seed: int) -> dict[st
     for split, group in grouped.items():
         for sample in group:
             buckets[split].append(full_task_record(sample, system_prompt, split))
+        if variant == "contract_only":
+            continue
         if not group:
             continue
         analysis_count = round(len(group) * 0.25)
@@ -126,11 +128,12 @@ def main() -> None:
     parser.add_argument("--prompt-file", type=Path, default=REPO_ROOT / "configs" / "prompts" / "baseline_v1.txt")
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "data" / "sft")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--variant", choices=("mixed", "contract_only"), default="mixed")
     args = parser.parse_args()
 
     samples = load_approved_samples(args.reviewed_dir)
     system_prompt = read_text(args.prompt_file).strip()
-    buckets = build_records(samples, system_prompt, args.seed)
+    buckets = build_records(samples, system_prompt, args.seed, args.variant)
     for split, rows in buckets.items():
         write_jsonl(args.out_dir / f"{split}.jsonl", rows)
         print(f"Wrote {len(rows)} SFT rows to {args.out_dir / f'{split}.jsonl'}")

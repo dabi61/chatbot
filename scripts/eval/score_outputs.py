@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from _lib.contracts import compute_total_score, validate_final_output, validate_reviewed_sample  # noqa: E402
 from _lib.files import REPO_ROOT, read_json, read_jsonl, write_json  # noqa: E402
+from _lib.schema_contracts import validate_payload_runtime  # noqa: E402
 
 
 def load_gold(reviewed_dir: Path) -> dict[str, dict]:
@@ -27,18 +28,27 @@ def build_scoring_artifacts(predictions: list[dict], reviewed_dir: Path) -> tupl
     gold = load_gold(reviewed_dir)
     rows = []
     valid_count = 0
+    strict_valid_count = 0
+    canonicalized_count = 0
     formula_match_count = 0
     best_reply_match_count = 0
     for item in predictions:
         sample_id = item.get("sample_id")
         output = item.get("output", item)
-        errors = validate_final_output(output)
-        json_valid = not errors
+        runtime_output, runtime_changes, runtime_errors = validate_payload_runtime("final", output)
+        strict_errors = validate_final_output(output)
+        json_valid = not runtime_errors
+        strict_json_valid = not strict_errors
         if json_valid:
             valid_count += 1
-        formula_ok = True
+        if strict_json_valid:
+            strict_valid_count += 1
+        if runtime_changes:
+            canonicalized_count += 1
+        formula_ok = False
         if json_valid:
-            for option in output["options"]:
+            formula_ok = True
+            for option in runtime_output["options"]:
                 if compute_total_score(option["scores"]) != round(float(option["total_score"]), 2):
                     formula_ok = False
                     break
@@ -50,15 +60,24 @@ def build_scoring_artifacts(predictions: list[dict], reviewed_dir: Path) -> tupl
             gold_best_reply = gold[sample_id]["output"]["options"][best_index]["reply"]
         predicted_best_reply = None
         if json_valid:
-            predicted_best_reply = output["options"][output["best_option_index"]]["reply"]
+            predicted_best_reply = runtime_output["options"][runtime_output["best_option_index"]]["reply"]
         if gold_best_reply and predicted_best_reply == gold_best_reply:
             best_reply_match_count += 1
+        note_parts: list[str] = []
+        if runtime_changes:
+            note_parts.append("canonicalized: " + "; ".join(runtime_changes))
+        if runtime_errors:
+            note_parts.append("runtime_errors: " + "; ".join(runtime_errors))
+        elif strict_errors:
+            note_parts.append("strict_only: " + "; ".join(strict_errors))
         rows.append(
             {
                 "sample_id": sample_id,
                 "json_valid": int(json_valid),
-                "option_count_ok": int(isinstance(output.get("options"), list) and len(output.get("options", [])) == 3),
-                "best_index_ok": int(isinstance(output.get("best_option_index"), int) and 0 <= output.get("best_option_index", -1) <= 2),
+                "strict_json_valid": int(strict_json_valid),
+                "canonicalized": int(bool(runtime_changes)),
+                "option_count_ok": int(isinstance(runtime_output.get("options"), list) and len(runtime_output.get("options", [])) == 3),
+                "best_index_ok": int(isinstance(runtime_output.get("best_option_index"), int) and 0 <= runtime_output.get("best_option_index", -1) <= 2),
                 "formula_ok": int(formula_ok),
                 "predicted_best_matches_gold_reply": int(bool(gold_best_reply and predicted_best_reply == gold_best_reply)),
                 "analysis_score": "",
@@ -66,13 +85,18 @@ def build_scoring_artifacts(predictions: list[dict], reviewed_dir: Path) -> tupl
                 "diversity_score": "",
                 "ranking_score": "",
                 "overclaim_flag": "",
-                "notes": "" if json_valid else "; ".join(errors),
+                "notes": "; ".join(note_parts),
             }
         )
     summary = {
+        "validation_mode": "runtime",
         "prediction_count": len(rows),
         "json_valid_count": valid_count,
         "json_valid_rate": round(valid_count / len(rows), 4) if rows else 0.0,
+        "strict_valid_count": strict_valid_count,
+        "strict_valid_rate": round(strict_valid_count / len(rows), 4) if rows else 0.0,
+        "canonicalized_count": canonicalized_count,
+        "canonicalized_rate": round(canonicalized_count / len(rows), 4) if rows else 0.0,
         "formula_match_count": formula_match_count,
         "formula_match_rate": round(formula_match_count / len(rows), 4) if rows else 0.0,
         "best_reply_match_count": best_reply_match_count,
@@ -84,7 +108,7 @@ def build_scoring_artifacts(predictions: list[dict], reviewed_dir: Path) -> tupl
 def write_scoring_outputs(rows: list[dict], summary: dict, out_csv: Path, summary_json: Path) -> None:
     with out_csv.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else [
-            "sample_id", "json_valid", "option_count_ok", "best_index_ok", "formula_ok",
+            "sample_id", "json_valid", "strict_json_valid", "canonicalized", "option_count_ok", "best_index_ok", "formula_ok",
             "predicted_best_matches_gold_reply", "analysis_score", "naturalness_score",
             "diversity_score", "ranking_score", "overclaim_flag", "notes"
         ])

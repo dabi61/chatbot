@@ -1,0 +1,10 @@
+{
+  "threshold_profile": "default_v1",
+  "min_target_devices": 2,
+  "min_parse_pass_rate": 0.95,
+  "max_reply_only_fallback_rate": 0.05,
+  "max_controlled_error_rate": 0.0,
+  "max_end_to_end_latency_ms": 3000,
+  "max_temperature_delta_c": 8.0,
+  "max_battery_delta_percent": 5.0
+}
