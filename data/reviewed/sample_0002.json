@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0002",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "train",
+    "case_category": "warm_positive",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "playful",
+      "dislikes": ["too_formal", "too_generic"],
+      "conversation_goal": "keep_chat_natural"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Sáng nay họp xong chưa?"
+      },
+      {
+        "speaker": "user",
+        "text": "Vừa thoát ra luôn, mệt mà vui."
+      },
+      {
+        "speaker": "other",
+        "text": "Giỏi quá, tối nay tự thưởng gì chưa :))"
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "keep_conversation_alive",
+      "mood_user": "hopeful",
+      "mood_other": "warm",
+      "user_style": "friendly",
+      "other_style": "attentive",
+      "signal_summary": "Đối phương chủ động hỏi han và tiếp tục nối chuyện theo hướng tích cực. Tín hiệu hiện tại khá ấm và dễ tiếp tục tự nhiên.",
+      "confidence": 0.82
+    },
+    "options": [
+      {
+        "reply": "Chắc tự thưởng một ly trà sữa, còn bạn định chúc mừng mình thêm gì nữa không?",
+        "rationale": "Vui nhẹ, có qua có lại, giữ nhịp tốt.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 8.70
+      },
+      {
+        "reply": "Nghe câu này cái tự nhiên thấy xứng đáng được khen thêm 5 phút nữa rồi đó haha.",
+        "rationale": "Playful và hợp nhịp tích cực.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Ít nhất cũng phải ăn ngon một bữa chứ, chứ vật vã cả sáng rồi.",
+        "rationale": "Ổn nhưng ít kéo đối thoại hơn.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      }
+    ],
+    "best_option_index": 0
+  }
+}

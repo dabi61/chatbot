@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0003",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "train",
+    "case_category": "ambiguous",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "warm",
+      "dislikes": ["too_flirty", "too_long"],
+      "conversation_goal": "keep_chat_natural"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Haha nay bận quá."
+      },
+      {
+        "speaker": "user",
+        "text": "Thấy bạn mất hút luôn ấy."
+      },
+      {
+        "speaker": "other",
+        "text": "Ừa mấy nay hơi quay cuồng."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "keep_conversation_alive",
+      "mood_user": "curious",
+      "mood_other": "ambiguous",
+      "user_style": "friendly",
+      "other_style": "warm_but_brief",
+      "signal_summary": "Đối phương có giải thích nhưng mức đầu tư vẫn còn vừa phải. Có thể tiếp tục nhẹ nhàng mà không nên đẩy nhịp quá mạnh.",
+      "confidence": 0.63
+    },
+    "options": [
+      {
+        "reply": "Nghe căng ghê, nhớ thở chút rồi hẵng quay cuồng tiếp nha.",
+        "rationale": "Quan tâm vừa đủ và không áp lực.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      },
+      {
+        "reply": "Hiểu rồi, lo xong việc đi rồi rảnh mình nói chuyện tiếp cũng được.",
+        "rationale": "Tôn trọng nhịp của đối phương và ít overinvest.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Bảo sao mình tưởng mình bị cho ra rìa rồi chứ haha.",
+        "rationale": "Có đùa nhưng dễ tạo áp lực hơn mức cần.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 7,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 7.95
+      }
+    ],
+    "best_option_index": 1
+  }
+}

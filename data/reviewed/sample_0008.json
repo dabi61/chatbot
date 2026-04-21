@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0008",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "test",
+    "case_category": "mixed_signals",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "practical",
+      "dislikes": ["too_generic", "too_long"],
+      "conversation_goal": "test_interest"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Hôm qua nói chuyện vui phết."
+      },
+      {
+        "speaker": "user",
+        "text": "Ừa mình cũng thấy thế."
+      },
+      {
+        "speaker": "other",
+        "text": "Mà tuần này mình hơi kín lịch."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "clarify_signal",
+      "mood_user": "curious",
+      "mood_other": "inconsistent",
+      "user_style": "friendly",
+      "other_style": "inconsistent",
+      "signal_summary": "Đối phương vừa đưa tín hiệu tích cực nhưng ngay sau đó kéo nhịp lại bằng chuyện lịch bận. Nên giữ phản hồi nhẹ, không suy diễn quá sớm theo hướng quá tích cực hay quá tiêu cực.",
+      "confidence": 0.58
+    },
+    "options": [
+      {
+        "reply": "Không sao, khi nào bạn đỡ kín lịch thì mình nói chuyện tiếp.",
+        "rationale": "Giữ nhịp nhẹ và không ép lịch ngay.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Nghe câu đầu xong mình tưởng sắp được lên lịch luôn rồi chứ haha.",
+        "rationale": "Có đùa nhưng dễ tạo áp lực nếu timing chưa đúng.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 7,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 7.95
+      },
+      {
+        "reply": "Oke, vậy mình không làm phiền thêm đâu.",
+        "rationale": "Hơi đóng cửa quá nhanh và dễ bị chùng.",
+        "scores": {
+          "relevance": 7,
+          "personal_fit": 8,
+          "naturalness": 7,
+          "tone_fit": 7
+        },
+        "total_score": 7.30
+      }
+    ],
+    "best_option_index": 0
+  }
+}

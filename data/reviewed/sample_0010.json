@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0010",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "train",
+    "case_category": "ambiguous",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "practical",
+      "dislikes": ["too_flirty", "too_long"],
+      "conversation_goal": "test_interest"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Mai chắc bận."
+      },
+      {
+        "speaker": "user",
+        "text": "Ừ mình cũng không chắc rảnh."
+      },
+      {
+        "speaker": "other",
+        "text": "Để xem sao đã."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "clarify_signal",
+      "mood_user": "curious",
+      "mood_other": "ambiguous",
+      "user_style": "careful",
+      "other_style": "warm_but_brief",
+      "signal_summary": "Đối phương chưa chốt theo hướng tích cực hay tiêu cực rõ ràng. Câu phù hợp nên giữ cửa mở nhưng không dồn thêm kỳ vọng.",
+      "confidence": 0.57
+    },
+    "options": [
+      {
+        "reply": "Oke, chốt được thì nói mình là được.",
+        "rationale": "Rõ ràng, mở cửa và ít rủi ro nhất.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Nghe câu này hơi 50/50 ghê đó haha.",
+        "rationale": "Có đùa nhưng dễ tạo áp lực.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 7,
+          "naturalness": 8,
+          "tone_fit": 7
+        },
+        "total_score": 7.60
+      },
+      {
+        "reply": "Ừ, cứ để tự nhiên thôi.",
+        "rationale": "Ổn và nhẹ nhưng ít chủ động hơn câu tốt nhất.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.30
+      }
+    ],
+    "best_option_index": 0
+  }
+}

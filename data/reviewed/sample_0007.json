@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "sample_id": "sample_0007",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "test",
+    "case_category": "avoid_overinvesting",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "none",
+      "tone_preference": "practical",
+      "dislikes": ["too_flirty", "too_long"],
+      "conversation_goal": "avoid_overinvesting"
+    },
+    "conversation_history": [
+      {
+        "speaker": "user",
+        "text": "Cuối tuần này bạn rảnh không?"
+      },
+      {
+        "speaker": "other",
+        "text": "Chưa biết nữa."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "avoid_overinvesting",
+      "mood_user": "guarded",
+      "mood_other": "low_effort",
+      "user_style": "careful",
+      "other_style": "short_replies",
+      "signal_summary": "Đối phương chưa đưa ra tín hiệu chủ động rõ và câu trả lời còn khá lửng. Câu đáp phù hợp nên để cửa mở nhưng không theo đuổi thêm ngay.",
+      "confidence": 0.77
+    },
+    "options": [
+      {
+        "reply": "Oke, khi nào bạn chốt được thì nhắn mình nhé.",
+        "rationale": "Rõ ràng, giữ cửa mở và không đẩy thêm lực.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 9.00
+      },
+      {
+        "reply": "Không sao, gần cuối tuần tính cũng được.",
+        "rationale": "Ổn nhưng hơi mờ hơn câu tốt nhất.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      },
+      {
+        "reply": "Nếu bận thì thôi để dịp khác cũng ổn.",
+        "rationale": "An toàn nhưng chốt lùi hơi sớm.",
+        "scores": {
+          "relevance": 7,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 7
+        },
+        "total_score": 7.55
+      }
+    ],
+    "best_option_index": 0
+  }
+}

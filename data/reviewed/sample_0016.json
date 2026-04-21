@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0016",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "test",
+    "case_category": "mixed_signals",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "practical",
+      "dislikes": ["too_generic", "too_long"],
+      "conversation_goal": "test_interest"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Gặp bạn vui đó."
+      },
+      {
+        "speaker": "user",
+        "text": "Vậy mà rep mình lúc có lúc không."
+      },
+      {
+        "speaker": "other",
+        "text": "Tại mình bận thật."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "clarify_signal",
+      "mood_user": "curious",
+      "mood_other": "inconsistent",
+      "user_style": "friendly",
+      "other_style": "inconsistent",
+      "signal_summary": "Đối phương vừa đưa tín hiệu tích cực vừa kéo nhịp lại bằng lý do bận. Nên giữ phản hồi nhẹ và không chốt sớm theo hướng quá tích cực hay quá tiêu cực.",
+      "confidence": 0.60
+    },
+    "options": [
+      {
+        "reply": "Hiểu mà, khi nào bạn rảnh hẳn thì mình nói tiếp.",
+        "rationale": "Tự nhiên, để cửa mở và không gây áp lực.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Nghe hợp lý, tại mình tưởng bạn chán mình rồi thôi.",
+        "rationale": "Có thật lòng nhưng dễ làm nặng tình huống.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 7,
+          "naturalness": 8,
+          "tone_fit": 7
+        },
+        "total_score": 7.60
+      },
+      {
+        "reply": "Oke, mình không ép lịch đâu.",
+        "rationale": "Ổn nhưng hơi khô hơn câu tốt nhất.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      }
+    ],
+    "best_option_index": 0
+  }
+}

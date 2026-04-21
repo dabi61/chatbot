@@ -1,0 +1,56 @@
+run_name: sft_v1
+base_model: Qwen/Qwen2.5-3B-Instruct
+stage: sft
+execution_target: google_colab_pro
+dataset_version: TODO
+prompt_version: pass_1_v1+pass_2_v1
+colab:
+  notebook: notebooks/colab_sft_unsloth_bootstrap.ipynb
+  drive_root: /content/drive/MyDrive/dating-assistant-model
+  bundle_subdir: bundles
+  checkpoint_subdir: checkpoints
+  report_subdir: reports
+model:
+  max_seq_length: 2048
+  load_in_4bit: true
+  use_gradient_checkpointing: unsloth
+lora:
+  r: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+training:
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  warmup_steps: 5
+  num_train_epochs: 1
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  logging_steps: 1
+  save_strategy: epoch
+  lr_scheduler_type: linear
+  optim: adamw_8bit
+  packing: false
+  seed: 42
+train_files:
+  - data/sft/train.jsonl
+val_files:
+  - data/sft/val.jsonl
+sample_mix:
+  full_task: 0.60
+  analysis_only: 0.15
+  generation_only: 0.15
+  ranking_only: 0.10
+logging:
+  save_sample_outputs: true
+  save_eval_summary: true
+notes: Fill LoRA/QLoRA hyperparameters in Colab training environment.

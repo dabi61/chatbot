@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/inference_input.schema.json",
+  "title": "Inference Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task",
+    "user_profile",
+    "conversation_history"
+  ],
+  "properties": {
+    "task": {
+      "type": "string",
+      "const": "analyze_and_reply"
+    },
+    "user_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferred_reply_length",
+        "humor_preference",
+        "tone_preference"
+      ],
+      "properties": {
+        "preferred_reply_length": {
+          "type": "string",
+          "enum": ["short", "medium"]
+        },
+        "humor_preference": {
+          "type": "string",
+          "enum": ["none", "light", "moderate"]
+        },
+        "tone_preference": {
+          "type": "string",
+          "enum": ["practical", "warm", "playful", "direct"]
+        },
+        "dislikes": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string",
+            "enum": ["robotic", "too_long", "too_formal", "too_flirty", "too_generic"]
+          },
+          "uniqueItems": true
+        },
+        "conversation_goal": {
+          "type": "string",
+          "default": "keep_chat_natural",
+          "enum": [
+            "keep_chat_natural",
+            "test_interest",
+            "reply_after_delay",
+            "flirt_lightly",
+            "avoid_overinvesting"
+          ]
+        }
+      }
+    },
+    "conversation_history": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["speaker", "text"],
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "enum": ["user", "other"]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relative_timestamp": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

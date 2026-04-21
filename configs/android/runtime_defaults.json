@@ -1,0 +1,16 @@
+{
+  "max_messages": 10,
+  "run_pass_2_when": "ranking_requested",
+  "max_reformat_retries": 1,
+  "parse_flow": [
+    "strict",
+    "soft_repair",
+    "reformat_once",
+    "reply_only_fallback",
+    "controlled_error"
+  ],
+  "fallback_payload": {
+    "source": "fallback",
+    "reason": "parse_failure"
+  }
+}

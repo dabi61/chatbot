@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/pass_1_output.schema.json",
+  "title": "Pass 1 Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["analysis", "options"],
+  "properties": {
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "mood_user",
+        "mood_other",
+        "user_style",
+        "other_style",
+        "signal_summary",
+        "confidence"
+      ],
+      "properties": {
+        "intent": { "type": "string" },
+        "mood_user": { "type": "string" },
+        "mood_other": { "type": "string" },
+        "user_style": { "type": "string" },
+        "other_style": { "type": "string" },
+        "signal_summary": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reply", "rationale"],
+        "properties": {
+          "reply": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

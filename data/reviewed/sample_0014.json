@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0014",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "test",
+    "case_category": "overthinking",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "warm",
+      "dislikes": ["too_long", "too_formal"],
+      "conversation_goal": "keep_chat_natural"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Tin nhắn đó ổn mà."
+      },
+      {
+        "speaker": "user",
+        "text": "Thiệt hả, mình sợ bị lố."
+      },
+      {
+        "speaker": "other",
+        "text": "Mình thấy bình thường mà."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "keep_conversation_alive",
+      "mood_user": "overthinking",
+      "mood_other": "light_and_receptive",
+      "user_style": "self_conscious_but_friendly",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương đang trấn an khá nhẹ và chưa có tín hiệu khó chịu. Câu phù hợp nên giúp user bớt căng mà vẫn giữ cuộc nói chuyện tự nhiên.",
+      "confidence": 0.83
+    },
+    "options": [
+      {
+        "reply": "Vậy mình đỡ ngại rồi, chứ nãy giờ tự dọa mình luôn.",
+        "rationale": "Tự nhiên và đúng nhịp trấn an hiện tại.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 9
+        },
+        "total_score": 8.75
+      },
+      {
+        "reply": "Nghe vậy là mình thở được rồi haha.",
+        "rationale": "Ngắn và ấm nhưng ít màu cá nhân hơn câu tốt nhất.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.25
+      },
+      {
+        "reply": "May ghê, chứ mình chuẩn bị viết lại cả đoạn luôn.",
+        "rationale": "Ổn nhưng hơi làm nặng thêm phần overthinking.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      }
+    ],
+    "best_option_index": 0
+  }
+}

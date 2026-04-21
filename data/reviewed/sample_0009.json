@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0009",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "train",
+    "case_category": "warm_positive",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "playful",
+      "dislikes": ["too_formal", "too_generic"],
+      "conversation_goal": "keep_chat_natural"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Ngủ chưa?"
+      },
+      {
+        "speaker": "user",
+        "text": "Chưa, đang lướt linh tinh."
+      },
+      {
+        "speaker": "other",
+        "text": "Vậy cho mình chen vào 5 phút được không"
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "keep_conversation_alive",
+      "mood_user": "playful",
+      "mood_other": "warm",
+      "user_style": "playful",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương đang mở lời khá chủ động và thoải mái. Tông hiện tại tích cực, có thể đáp lại vui nhẹ để giữ nhịp.",
+      "confidence": 0.84
+    },
+    "options": [
+      {
+        "reply": "Được chứ, mà 5 phút của bạn thường kéo dài bao lâu vậy?",
+        "rationale": "Vui nhẹ và kéo đối thoại tiếp.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 8.70
+      },
+      {
+        "reply": "Chen đi, mình đang rảnh đúng lúc nè.",
+        "rationale": "Ấm và tự nhiên nhưng ít playful hơn câu tốt nhất.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.55
+      },
+      {
+        "reply": "Tùy bạn nói có duyên tới đâu nữa.",
+        "rationale": "Ổn nhưng hơi thử thách hơn mức cần.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      }
+    ],
+    "best_option_index": 0
+  }
+}

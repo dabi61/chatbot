@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0013",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "train",
+    "case_category": "light_flirt",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "moderate",
+      "tone_preference": "playful",
+      "dislikes": ["robotic", "too_formal"],
+      "conversation_goal": "flirt_lightly"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Nói chuyện với bạn dễ nghiện ghê."
+      },
+      {
+        "speaker": "user",
+        "text": "Nghe nguy hiểm dữ."
+      },
+      {
+        "speaker": "other",
+        "text": "Thì tại bạn nói chuyện có duyên quá còn gì."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "respond_to_flirt",
+      "mood_user": "playful",
+      "mood_other": "playful",
+      "user_style": "playful",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương đang flirt nhẹ và khá thoải mái. Có thể đáp lại theo hướng dí dỏm, nhưng vẫn nên giữ mức vừa phải.",
+      "confidence": 0.81
+    },
+    "options": [
+      {
+        "reply": "Bạn nói vậy làm mình hơi khó giữ bình tĩnh rồi đó.",
+        "rationale": "Flirt nhẹ và khá tự nhiên.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 8.35
+      },
+      {
+        "reply": "Vậy chắc phải thu phí mỗi lần nói chuyện quá haha.",
+        "rationale": "Playful, giữ nhịp tốt và ít lố nhất.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.60
+      },
+      {
+        "reply": "Coi chừng nghiện thật rồi không ai cứu nổi đâu.",
+        "rationale": "Ổn nhưng hơi đẩy mạnh hơn mức cần.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 7,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 7.70
+      }
+    ],
+    "best_option_index": 1
+  }
+}

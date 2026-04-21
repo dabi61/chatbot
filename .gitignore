@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+runs/*/*
+exports/*
+
+data/raw/*
+data/anonymized/*
+data/reviewed/*.bak
+
+!.gitkeep

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/reviewed_sample.schema.json",
+  "title": "Reviewed Sample",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "input", "output"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_id",
+        "source_type",
+        "source_batch",
+        "version",
+        "split",
+        "case_category",
+        "review_status"
+      ],
+      "properties": {
+        "sample_id": { "type": "string", "minLength": 1 },
+        "source_type": { "type": "string", "enum": ["manual", "real", "synthetic_reviewed"] },
+        "source_batch": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "split": { "type": "string", "enum": ["train", "val", "test"] },
+        "case_category": {
+          "type": "string",
+          "enum": [
+            "warm_positive",
+            "ambiguous",
+            "dry_low_effort",
+            "reply_after_delay",
+            "light_flirt",
+            "overthinking",
+            "avoid_overinvesting",
+            "mixed_signals"
+          ]
+        },
+        "review_status": { "type": "string", "enum": ["draft", "reviewed", "approved", "rejected"] }
+      }
+    },
+    "input": { "type": "object" },
+    "output": { "type": "object" }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "reviewed": {
+    "approved_sample_count": 16,
+    "sample_ids": [
+      "sample_0001",
+      "sample_0002",
+      "sample_0003",
+      "sample_0004",
+      "sample_0005",
+      "sample_0006",
+      "sample_0007",
+      "sample_0008",
+      "sample_0009",
+      "sample_0010",
+      "sample_0011",
+      "sample_0012",
+      "sample_0013",
+      "sample_0014",
+      "sample_0015",
+      "sample_0016"
+    ],
+    "by_split": {
+      "test": 5,
+      "train": 8,
+      "val": 3
+    },
+    "by_case_category": {
+      "ambiguous": 2,
+      "avoid_overinvesting": 2,
+      "dry_low_effort": 2,
+      "light_flirt": 2,
+      "mixed_signals": 2,
+      "overthinking": 2,
+      "reply_after_delay": 2,
+      "warm_positive": 2
+    },
+    "by_source_type": {
+      "manual": 16
+    }
+  },
+  "sft": {
+    "train": {
+      "row_count": 13,
+      "by_sample_type": {
+        "analysis_only": 2,
+        "full_task": 8,
+        "generation_only": 2,
+        "ranking_only": 1
+      }
+    },
+    "val": {
+      "row_count": 5,
+      "by_sample_type": {
+        "analysis_only": 1,
+        "full_task": 3,
+        "generation_only": 1
+      }
+    },
+    "test": {
+      "row_count": 8,
+      "by_sample_type": {
+        "analysis_only": 1,
+        "full_task": 5,
+        "generation_only": 1,
+        "ranking_only": 1
+      }
+    }
+  },
+  "preference": {
+    "train": {
+      "row_count": 8
+    },
+    "val": {
+      "row_count": 3
+    },
+    "test": {
+      "row_count": 5
+    }
+  }
+}

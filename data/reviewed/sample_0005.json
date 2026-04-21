@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0005",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "train",
+    "case_category": "light_flirt",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "moderate",
+      "tone_preference": "playful",
+      "dislikes": ["too_formal", "robotic"],
+      "conversation_goal": "flirt_lightly"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Bạn ngoài đời có nói nhiều như trên này không?"
+      },
+      {
+        "speaker": "user",
+        "text": "Tùy người chứ bộ."
+      },
+      {
+        "speaker": "other",
+        "text": "Thế chắc mình được xếp vào nhóm nói chuyện được ha."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "respond_to_flirt",
+      "mood_user": "playful",
+      "mood_other": "playful",
+      "user_style": "playful",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương đang đẩy cuộc nói chuyện theo hướng flirt nhẹ và khá thoải mái. Có thể đáp lại dí dỏm nhưng không cần quá lố.",
+      "confidence": 0.79
+    },
+    "options": [
+      {
+        "reply": "Ừ, tại bạn gợi chuyện cũng khá ổn nên được ưu tiên chút.",
+        "rationale": "Flirt nhẹ, tự nhiên và có qua có lại.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 8.70
+      },
+      {
+        "reply": "Có vẻ là vậy, chứ mình đâu tự dưng siêng rep thế này haha.",
+        "rationale": "Vui và hơi mở thêm một chút.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 9
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Tạm thời chưa bị cho vào blacklist là may rồi.",
+        "rationale": "Có đùa nhưng lạnh hơn hai câu còn lại.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      }
+    ],
+    "best_option_index": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/pass_2_output.schema.json",
+  "title": "Pass 2 Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["options", "best_option_index"],
+  "properties": {
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reply", "rationale", "scores", "total_score"],
+        "properties": {
+          "reply": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["relevance", "personal_fit", "naturalness", "tone_fit"],
+            "properties": {
+              "relevance": { "type": "integer", "minimum": 1, "maximum": 10 },
+              "personal_fit": { "type": "integer", "minimum": 1, "maximum": 10 },
+              "naturalness": { "type": "integer", "minimum": 1, "maximum": 10 },
+              "tone_fit": { "type": "integer", "minimum": 1, "maximum": 10 }
+            }
+          },
+          "total_score": { "type": "number" }
+        }
+      }
+    },
+    "best_option_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    }
+  }
+}

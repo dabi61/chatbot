@@ -1,0 +1,21 @@
+{
+  "categories": [
+    "ambiguous",
+    "reply_after_delay",
+    "dry_low_effort",
+    "light_flirt",
+    "overthinking"
+  ],
+  "modes": [
+    "pass1_only",
+    "pass1_and_pass2"
+  ],
+  "metrics": [
+    "first_load_time_ms",
+    "first_token_latency_ms",
+    "end_to_end_latency_ms",
+    "peak_ram_mb",
+    "temperature_delta_c",
+    "battery_delta_percent"
+  ]
+}

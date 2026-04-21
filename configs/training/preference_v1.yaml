@@ -1,0 +1,40 @@
+run_name: preference_v1
+base_model: TODO_PROMOTED_SFT_CHECKPOINT
+stage: preference
+execution_target: google_colab_pro
+dataset_version: TODO
+prompt_version: baseline_v1
+colab:
+  notebook: notebooks/colab_sft_unsloth_bootstrap.ipynb
+  drive_root: /content/drive/MyDrive/dating-assistant-model
+  bundle_subdir: bundles
+  checkpoint_subdir: checkpoints
+  report_subdir: reports
+model:
+  max_seq_length: 2048
+  load_in_4bit: true
+  use_gradient_checkpointing: unsloth
+training:
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  warmup_steps: 5
+  num_train_epochs: 1
+  learning_rate: 0.00005
+  weight_decay: 0.01
+  logging_steps: 1
+  save_strategy: epoch
+  lr_scheduler_type: linear
+  optim: adamw_8bit
+  packing: false
+  seed: 42
+train_files:
+  - data/preference/train.jsonl
+val_files:
+  - data/preference/val.jsonl
+gates:
+  generation_quality_already_stable: true
+  ranking_is_current_bottleneck: true
+logging:
+  save_eval_summary: true
+notes: Choose DPO or ORPO in the training environment once preference data quality is verified.

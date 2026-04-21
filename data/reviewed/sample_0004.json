@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "sample_id": "sample_0004",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "test",
+    "case_category": "dry_low_effort",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "none",
+      "tone_preference": "practical",
+      "dislikes": ["too_long", "too_generic"],
+      "conversation_goal": "avoid_overinvesting"
+    },
+    "conversation_history": [
+      {
+        "speaker": "user",
+        "text": "Bạn về tới nhà chưa?"
+      },
+      {
+        "speaker": "other",
+        "text": "Rồi."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "avoid_overinvesting",
+      "mood_user": "neutral",
+      "mood_other": "dry",
+      "user_style": "careful",
+      "other_style": "short_replies",
+      "signal_summary": "Đối phương phản hồi đúng câu hỏi nhưng rất ngắn và không mở rộng thêm. Cách tốt nhất là đáp lại gọn, không đẩy thêm lực.",
+      "confidence": 0.80
+    },
+    "options": [
+      {
+        "reply": "Oke, vậy nghỉ ngơi đi nha.",
+        "rationale": "Gọn, lịch sự và đúng mức đầu tư hiện tại.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.90
+      },
+      {
+        "reply": "Thế là yên tâm rồi.",
+        "rationale": "Ổn nhưng hơi cụt và ít tự nhiên hơn.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      },
+      {
+        "reply": "Nay bạn mệt dữ ha, rep ngắn ghê.",
+        "rationale": "Đúng cảm nhận nhưng dễ làm đối phương khó chịu.",
+        "scores": {
+          "relevance": 7,
+          "personal_fit": 6,
+          "naturalness": 8,
+          "tone_fit": 7
+        },
+        "total_score": 6.95
+      }
+    ],
+    "best_option_index": 0
+  }
+}

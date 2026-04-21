@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0015",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "val",
+    "case_category": "avoid_overinvesting",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "none",
+      "tone_preference": "practical",
+      "dislikes": ["too_flirty", "too_long"],
+      "conversation_goal": "avoid_overinvesting"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Để hôm nào tính tiếp."
+      },
+      {
+        "speaker": "user",
+        "text": "Ừ cũng được."
+      },
+      {
+        "speaker": "other",
+        "text": "Oke."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "avoid_overinvesting",
+      "mood_user": "guarded",
+      "mood_other": "low_effort",
+      "user_style": "careful",
+      "other_style": "short_replies",
+      "signal_summary": "Đối phương chưa đầu tư thêm và đang giữ phản hồi rất gọn. Nên đáp ngắn, để cửa mở nhưng không theo đuổi thêm ở nhịp này.",
+      "confidence": 0.79
+    },
+    "options": [
+      {
+        "reply": "Ừa, khi nào tiện thì nói sau cũng được.",
+        "rationale": "Giữ cửa mở mà không tạo áp lực.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.65
+      },
+      {
+        "reply": "Oke nha.",
+        "rationale": "Ổn và gọn nhưng hơi nhạt hơn mức cần.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.25
+      },
+      {
+        "reply": "Mình cũng không vội đâu nên cứ từ từ.",
+        "rationale": "An toàn nhưng hơi giải thích nhiều.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 7,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 7.70
+      }
+    ],
+    "best_option_index": 0
+  }
+}

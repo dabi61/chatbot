@@ -1,0 +1,8 @@
+Hãy chuyển output trước đó thành JSON hợp lệ.
+
+Nguyên tắc:
+- Không thêm giải thích.
+- Không thêm markdown.
+- Không đổi nghĩa nội dung nếu không cần thiết.
+- Giữ đúng contract được yêu cầu.
+- Nếu field thiếu mà không thể suy ra chắc chắn, giữ cấu trúc tối thiểu hợp lệ nhất theo dữ liệu hiện có.

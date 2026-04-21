@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "sample_id": "sample_0001",
+    "source_type": "manual",
+    "source_batch": "manual_batch_v1",
+    "version": "v1",
+    "split": "train",
+    "case_category": "reply_after_delay",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "practical",
+      "dislikes": ["robotic", "too_long"],
+      "conversation_goal": "reply_after_delay"
+    },
+    "conversation_history": [
+      {
+        "speaker": "user",
+        "text": "Hôm qua mình rep hơi chậm, giờ nhắn lại sao cho đỡ ngượng nhỉ?"
+      },
+      {
+        "speaker": "other",
+        "text": "Không sao đâu haha"
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "reply_after_delay",
+      "mood_user": "slightly_anxious",
+      "mood_other": "light_and_receptive",
+      "user_style": "self_conscious_but_friendly",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương phản hồi nhẹ nhàng và không có dấu hiệu khó chịu rõ ràng.",
+      "confidence": 0.78
+    },
+    "options": [
+      {
+        "reply": "Thế thì mình đỡ ngại rồi, tại hôm qua bận xíu ấy.",
+        "rationale": "Tự nhiên, ngắn gọn, đúng nhịp.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.25
+      },
+      {
+        "reply": "Haha cảm ơn nha, mình cứ sợ bị trừ điểm vì rep chậm.",
+        "rationale": "Hài nhẹ, hợp style trẻ.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 9,
+          "naturalness": 8,
+          "tone_fit": 9
+        },
+        "total_score": 8.40
+      },
+      {
+        "reply": "May quá, mình còn tưởng bạn khó chịu rồi cơ.",
+        "rationale": "Ổn nhưng hơi nặng cảm xúc hơn mức cần.",
+        "scores": {
+          "relevance": 7,
+          "personal_fit": 7,
+          "naturalness": 8,
+          "tone_fit": 7
+        },
+        "total_score": 7.25
+      }
+    ],
+    "best_option_index": 1
+  }
+}

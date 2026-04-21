@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "sample_id": "sample_0012",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v2",
+    "version": "v1",
+    "split": "val",
+    "case_category": "reply_after_delay",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "practical",
+      "dislikes": ["too_long", "too_formal"],
+      "conversation_goal": "reply_after_delay"
+    },
+    "conversation_history": [
+      {
+        "speaker": "user",
+        "text": "Mấy nay mình hơi tối mắt luôn."
+      },
+      {
+        "speaker": "other",
+        "text": "Bữa giờ mất hút ha."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "reply_after_delay",
+      "mood_user": "slightly_anxious",
+      "mood_other": "light_and_receptive",
+      "user_style": "friendly",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương đang trêu nhẹ về việc rep chậm chứ chưa có dấu hiệu khó chịu rõ. Có thể đáp lại thoải mái và nhận nhẹ chuyện mất hút.",
+      "confidence": 0.80
+    },
+    "options": [
+      {
+        "reply": "Ừ mình vừa ngoi lên được đây, mấy nay bị deadline dí quá.",
+        "rationale": "Tự nhiên, nhận lỗi nhẹ và mở lại nhịp.",
+        "scores": {
+          "relevance": 9,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.90
+      },
+      {
+        "reply": "Công nhận, mình lặn hơi lâu thật haha.",
+        "rationale": "Nhẹ nhàng nhưng ít thêm ngữ cảnh hơn.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 7,
+          "tone_fit": 8
+        },
+        "total_score": 7.75
+      },
+      {
+        "reply": "Xin lỗi nha, mình không cố tình đâu.",
+        "rationale": "Lịch sự nhưng hơi formal và nặng hơn mức cần.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 7
+        },
+        "total_score": 7.90
+      }
+    ],
+    "best_option_index": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_id": "sample_0006",
+    "source_type": "manual",
+    "source_batch": "manual_seed_v1",
+    "version": "v1",
+    "split": "val",
+    "case_category": "overthinking",
+    "review_status": "approved"
+  },
+  "input": {
+    "task": "analyze_and_reply",
+    "user_profile": {
+      "preferred_reply_length": "short",
+      "humor_preference": "light",
+      "tone_preference": "warm",
+      "dislikes": ["too_long", "too_formal"],
+      "conversation_goal": "keep_chat_natural"
+    },
+    "conversation_history": [
+      {
+        "speaker": "other",
+        "text": "Haha không sao đâu."
+      },
+      {
+        "speaker": "user",
+        "text": "Mình sợ nhắn vậy nghe kỳ quá."
+      },
+      {
+        "speaker": "other",
+        "text": "Mình thấy bình thường mà."
+      }
+    ]
+  },
+  "output": {
+    "analysis": {
+      "intent": "keep_conversation_alive",
+      "mood_user": "overthinking",
+      "mood_other": "light_and_receptive",
+      "user_style": "self_conscious_but_friendly",
+      "other_style": "casual_and_easygoing",
+      "signal_summary": "Đối phương đang trấn an khá nhẹ nhàng và chưa có dấu hiệu khó chịu. Có thể đáp lại theo hướng bớt căng và giữ nhịp tự nhiên.",
+      "confidence": 0.81
+    },
+    "options": [
+      {
+        "reply": "Vậy mình bớt lo rồi, chứ nãy giờ tự làm quá lên luôn.",
+        "rationale": "Tự nhiên và đúng tâm trạng user.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.25
+      },
+      {
+        "reply": "Nghe bạn nói vậy là mình yên tâm hẳn haha.",
+        "rationale": "Ngắn, ấm và ít nặng nề nhất.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 9,
+          "naturalness": 9,
+          "tone_fit": 8
+        },
+        "total_score": 8.55
+      },
+      {
+        "reply": "May ghê, chứ mình ngồi suy diễn từ nãy giờ.",
+        "rationale": "Ổn nhưng hơi tự thú nhiều hơn mức cần.",
+        "scores": {
+          "relevance": 8,
+          "personal_fit": 8,
+          "naturalness": 8,
+          "tone_fit": 8
+        },
+        "total_score": 8.00
+      }
+    ],
+    "best_option_index": 1
+  }
+}
