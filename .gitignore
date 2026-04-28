@@ -7,6 +7,13 @@ venv/
 
 runs/*/*
 exports/*
+tools/
+
+android_runtime/.gradle/
+android_runtime/build/
+android_runtime/app/build/
+android_runtime/app/.cxx/
+android_runtime/third_party/llama.cpp/
 
 data/raw/*
 data/anonymized/*

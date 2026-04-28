@@ -7,5 +7,6 @@ Nhiệm vụ của pass 1:
 
 Output:
 - Chỉ trả về JSON hợp lệ theo pass_1_output contract.
+- Bắt buộc có object `analysis`.
 - Mỗi option phải có `reply` và `rationale`.
 - Ba option phải khác nhau vừa đủ.

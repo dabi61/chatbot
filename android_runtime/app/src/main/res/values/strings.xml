@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Dating Assistant Benchmark</string>
+    <string name="refresh">Refresh</string>
+    <string name="run_mock_benchmark">Run Mock Benchmark</string>
+    <string name="run_gguf_benchmark">Run GGUF Benchmark</string>
+</resources>

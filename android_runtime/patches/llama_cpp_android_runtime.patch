@@ -1,0 +1,300 @@
+diff --git a/examples/llama.android/lib/src/main/cpp/CMakeLists.txt b/examples/llama.android/lib/src/main/cpp/CMakeLists.txt
+index 20c9e3b..807881e 100644
+--- a/examples/llama.android/lib/src/main/cpp/CMakeLists.txt
++++ b/examples/llama.android/lib/src/main/cpp/CMakeLists.txt
+@@ -19,12 +19,20 @@ if(DEFINED ANDROID_ABI)
+     message(STATUS "Detected Android ABI: ${ANDROID_ABI}")
+     if(ANDROID_ABI STREQUAL "arm64-v8a")
+         set(GGML_SYSTEM_ARCH "ARM")
+-        set(GGML_CPU_KLEIDIAI ON)
+-        set(GGML_OPENMP ON)
++        if(NOT DEFINED GGML_CPU_KLEIDIAI)
++            set(GGML_CPU_KLEIDIAI OFF)
++        endif()
++        if(NOT DEFINED GGML_OPENMP)
++            set(GGML_OPENMP ON)
++        endif()
+     elseif(ANDROID_ABI STREQUAL "x86_64")
+         set(GGML_SYSTEM_ARCH "x86")
+-        set(GGML_CPU_KLEIDIAI OFF)
+-        set(GGML_OPENMP OFF)
++        if(NOT DEFINED GGML_CPU_KLEIDIAI)
++            set(GGML_CPU_KLEIDIAI OFF)
++        endif()
++        if(NOT DEFINED GGML_OPENMP)
++            set(GGML_OPENMP OFF)
++        endif()
+     else()
+         message(FATAL_ERROR "Unsupported ABI: ${ANDROID_ABI}")
+     endif()
+diff --git a/examples/llama.android/lib/src/main/cpp/ai_chat.cpp b/examples/llama.android/lib/src/main/cpp/ai_chat.cpp
+index 03ab96c..1cdeeac 100644
+--- a/examples/llama.android/lib/src/main/cpp/ai_chat.cpp
++++ b/examples/llama.android/lib/src/main/cpp/ai_chat.cpp
+@@ -1,5 +1,6 @@
+ #include <android/log.h>
+ #include <jni.h>
++#include <atomic>
+ #include <iomanip>
+ #include <cmath>
+ #include <string>
+@@ -25,12 +26,12 @@ static std::string join(const std::vector<T> &values, const std::string &delim)
+  * LLama resources: context, model, batch and sampler
+  */
+ constexpr int   N_THREADS_MIN           = 2;
+-constexpr int   N_THREADS_MAX           = 4;
++constexpr int   N_THREADS_MAX           = 2;
+ constexpr int   N_THREADS_HEADROOM      = 2;
+ 
+ constexpr int   DEFAULT_CONTEXT_SIZE    = 8192;
+ constexpr int   OVERFLOW_HEADROOM       = 4;
+-constexpr int   BATCH_SIZE              = 512;
++constexpr int   BATCH_SIZE              = 256;
+ constexpr float DEFAULT_SAMPLER_TEMP    = 0.3f;
+ 
+ static llama_model                      * g_model;
+@@ -38,6 +39,7 @@ static llama_context                    * g_context;
+ static llama_batch                        g_batch;
+ static common_chat_templates_ptr          g_chat_templates;
+ static common_sampler                   * g_sampler;
++static std::atomic_bool                   g_cancel_generation(false);
+ 
+ extern "C"
+ JNIEXPORT void JNICALL
+@@ -45,14 +47,14 @@ Java_com_arm_aichat_internal_InferenceEngineImpl_init(JNIEnv *env, jobject /*unu
+     // Set llama log handler to Android
+     llama_log_set(aichat_android_log_callback, nullptr);
+ 
+-    // Loading all CPU backend variants
++    // Obtain the native library directory for logging purposes.
+     const auto *path_to_backend = env->GetStringUTFChars(nativeLibDir, 0);
+-    LOGi("Loading backends from %s", path_to_backend);
+-    ggml_backend_load_all_from_path(path_to_backend);
++    LOGi("Initializing backends from %s", path_to_backend);
+     env->ReleaseStringUTFChars(nativeLibDir, path_to_backend);
+ 
+     // Initialize backends
+     llama_backend_init();
++    ggml_backend_load_all();
+     LOGi("Backend initiated; Log handler set.");
+ }
+ 
+@@ -308,6 +310,7 @@ static std::string cached_token_chars;
+ static std::ostringstream assistant_ss;
+ 
+ static void reset_short_term_states() {
++    g_cancel_generation.store(false);
+     stop_generation_position = 0;
+     cached_token_chars.clear();
+     assistant_ss.str("");
+@@ -322,6 +325,10 @@ static int decode_tokens_in_batches(
+     // Process tokens in batches using the global batch
+     LOGd("%s: Decode %d tokens starting at position %d", __func__, (int) tokens.size(), start_pos);
+     for (int i = 0; i < (int) tokens.size(); i += BATCH_SIZE) {
++        if (g_cancel_generation.load()) {
++            LOGw("%s: decode cancelled before batch at token offset %d", __func__, i);
++            return 3;
++        }
+         const int cur_batch_size = std::min((int) tokens.size() - i, BATCH_SIZE);
+         common_batch_clear(batch);
+         LOGv("%s: Preparing a batch size of %d starting at: %d", __func__, cur_batch_size, i);
+@@ -346,10 +353,23 @@ static int decode_tokens_in_batches(
+             LOGe("%s: llama_decode failed w/ %d", __func__, decode_result);
+             return 1;
+         }
++        if (g_cancel_generation.load()) {
++            LOGw("%s: decode cancelled after batch at token offset %d", __func__, i);
++            return 3;
++        }
+     }
+     return 0;
+ }
+ 
++extern "C"
++JNIEXPORT void JNICALL
++Java_com_arm_aichat_internal_InferenceEngineImpl_requestCancelGenerationNative(
++        JNIEnv * /*env*/,
++        jobject /*unused*/
++) {
++    g_cancel_generation.store(true);
++}
++
+ extern "C"
+ JNIEXPORT jint JNICALL
+ Java_com_arm_aichat_internal_InferenceEngineImpl_processSystemPrompt(
+@@ -443,12 +463,26 @@ Java_com_arm_aichat_internal_InferenceEngineImpl_processUserPrompt(
+         return 2;
+     }
+ 
+-    // Update position
+-    current_position += user_prompt_size;
+-    stop_generation_position = current_position + user_prompt_size + n_predict;
++    // Update position using the number of tokens we actually decoded.
++    const int decoded_user_prompt_size = (int) user_tokens.size();
++    current_position += decoded_user_prompt_size;
++
++    // Limit generation to the requested budget, not prompt length plus budget.
++    stop_generation_position = current_position + n_predict;
+     return 0;
+ }
+ 
++extern "C"
++JNIEXPORT void JNICALL
++Java_com_arm_aichat_internal_InferenceEngineImpl_resetConversationState(
++        JNIEnv * /*env*/,
++        jobject /*unused*/
++) {
++    reset_long_term_states();
++    reset_short_term_states();
++    common_sampler_reset(g_sampler);
++}
++
+ static bool is_valid_utf8(const char *string) {
+     if (!string) { return true; }
+ 
+@@ -489,6 +523,11 @@ Java_com_arm_aichat_internal_InferenceEngineImpl_generateNextToken(
+         JNIEnv *env,
+         jobject /*unused*/
+ ) {
++    if (g_cancel_generation.load()) {
++        LOGw("%s: generation cancelled before next token", __func__);
++        return nullptr;
++    }
++
+     // Infinite text generation via context shifting
+     if (current_position >= DEFAULT_CONTEXT_SIZE - OVERFLOW_HEADROOM) {
+         LOGw("%s: Context full! Shifting...", __func__);
+@@ -512,6 +551,10 @@ Java_com_arm_aichat_internal_InferenceEngineImpl_generateNextToken(
+         LOGe("%s: llama_decode() failed for generated token", __func__);
+         return nullptr;
+     }
++    if (g_cancel_generation.load()) {
++        LOGw("%s: generation cancelled after token decode", __func__);
++        return nullptr;
++    }
+ 
+     // Update position
+     current_position++;
+diff --git a/examples/llama.android/lib/src/main/cpp/logging.h b/examples/llama.android/lib/src/main/cpp/logging.h
+index 2e768d2..93b34c8 100644
+--- a/examples/llama.android/lib/src/main/cpp/logging.h
++++ b/examples/llama.android/lib/src/main/cpp/logging.h
+@@ -23,7 +23,11 @@
+ #endif
+ 
+ static inline int ai_should_log(int prio) {
++#if __ANDROID_API__ >= 30
+     return __android_log_is_loggable(prio, LOG_TAG, LOG_MIN_LEVEL);
++#else
++    return prio >= LOG_MIN_LEVEL;
++#endif
+ }
+ 
+ #if LOG_MIN_LEVEL <= ANDROID_LOG_VERBOSE
+diff --git a/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt b/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt
+index 26c1668..54ab643 100644
+--- a/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt
++++ b/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt
+@@ -25,11 +25,21 @@ interface InferenceEngine {
+      */
+     suspend fun setSystemPrompt(systemPrompt: String)
+ 
++    /**
++     * Clears the conversation state while keeping the model loaded.
++     */
++    suspend fun resetConversation()
++
+     /**
+      * Sends a user prompt to the loaded model and returns a Flow of generated tokens.
+      */
+     fun sendUserPrompt(message: String, predictLength: Int = DEFAULT_PREDICT_LENGTH): Flow<String>
+ 
++    /**
++     * Requests cooperative cancellation of the current prompt processing or generation.
++     */
++    fun requestCancelGeneration()
++
+     /**
+      * Runs a benchmark with the specified parameters.
+      */
+diff --git a/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt b/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt
+index a293796..0a1477b 100644
+--- a/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt
++++ b/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt
+@@ -97,12 +97,18 @@ internal class InferenceEngineImpl private constructor(
+     @FastNative
+     private external fun processSystemPrompt(systemPrompt: String): Int
+ 
++    @FastNative
++    private external fun resetConversationState()
++
+     @FastNative
+     private external fun processUserPrompt(userPrompt: String, predictLength: Int): Int
+ 
+     @FastNative
+     private external fun generateNextToken(): String?
+ 
++    @FastNative
++    private external fun requestCancelGenerationNative()
++
+     @FastNative
+     private external fun unload()
+ 
+@@ -211,6 +217,19 @@ internal class InferenceEngineImpl private constructor(
+             _state.value = InferenceEngine.State.ModelReady
+         }
+ 
++    override suspend fun resetConversation() =
++        withContext(llamaDispatcher) {
++            check(_state.value is InferenceEngine.State.ModelReady) {
++                "Cannot reset conversation in ${_state.value.javaClass.simpleName}!"
++            }
++
++            Log.i(TAG, "Resetting conversation state while keeping model loaded...")
++            resetConversationState()
++            _readyForSystemPrompt = true
++            _cancelGeneration = false
++            _state.value = InferenceEngine.State.ModelReady
++        }
++
+     /**
+      * Send plain text user prompt to LLM, which starts generating tokens in a [Flow]
+      */
+@@ -231,6 +250,7 @@ internal class InferenceEngineImpl private constructor(
+             processUserPrompt(message, predictLength).let { result ->
+                 if (result != 0) {
+                     Log.e(TAG, "Failed to process user prompt: $result")
++                    _state.value = InferenceEngine.State.ModelReady
+                     return@flow
+                 }
+             }
+@@ -259,6 +279,11 @@ internal class InferenceEngineImpl private constructor(
+         }
+     }.flowOn(llamaDispatcher)
+ 
++    override fun requestCancelGeneration() {
++        _cancelGeneration = true
++        requestCancelGenerationNative()
++    }
++
+     /**
+      * Benchmark the model
+      */
+@@ -279,7 +304,7 @@ internal class InferenceEngineImpl private constructor(
+      * Unloads the model and frees resources, or reset error states
+      */
+     override fun cleanUp() {
+-        _cancelGeneration = true
++        requestCancelGeneration()
+         runBlocking(llamaDispatcher) {
+             when (val state = _state.value) {
+                 is InferenceEngine.State.ModelReady -> {
+@@ -310,7 +335,7 @@ internal class InferenceEngineImpl private constructor(
+      * Cancel all ongoing coroutines and free GGML backends
+      */
+     override fun destroy() {
+-        _cancelGeneration = true
++        requestCancelGeneration()
+         runBlocking(llamaDispatcher) {
+             _readyForSystemPrompt = false
+             when(_state.value) {

@@ -106,6 +106,16 @@ python scripts/training/import_colab_run.py --summary path\to\run_summary.json -
 python scripts/training/render_training_summary.py --run-dir runs\training\<run_name>
 ```
 
+Android benchmark workflow:
+
+```powershell
+python scripts/android/prepare_benchmark_artifacts.py --run-dir runs\training\<run_name>
+python scripts/android/import_benchmark_measurements.py --results runs\training\<run_name>\android_benchmark_results.json --case-sheet runs\training\<run_name>\android_benchmark_case_measurements.csv --device-sheet runs\training\<run_name>\android_benchmark_device_measurements.csv
+python scripts/android/evaluate_benchmark_results.py --results runs\training\<run_name>\android_benchmark_results.json
+python scripts/training/evaluate_promotion_gate.py --run-dir runs\training\<run_name>
+python scripts/training/render_training_summary.py --run-dir runs\training\<run_name>
+```
+
 Build the contract-only SFT dataset variant:
 
 ```powershell

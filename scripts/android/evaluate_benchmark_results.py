@@ -17,22 +17,67 @@ def _load_cases() -> tuple[set[tuple[str, str]], list[str], list[str]]:
     return expected_pairs, categories, modes
 
 
+def _is_placeholder_text(value: object) -> bool:
+    text = str(value or "").strip().lower()
+    if not text:
+        return True
+    return "todo" in text or "placeholder" in text or text.startswith("target_device_")
+
+
+def _case_metrics_complete(case: dict) -> bool:
+    required_bool_keys = ("parse_pass", "reply_only_fallback_used", "controlled_error")
+    required_numeric_keys = ("first_token_latency_ms", "end_to_end_latency_ms")
+    for key in required_bool_keys:
+        if not isinstance(case.get(key), bool):
+            return False
+    for key in required_numeric_keys:
+        if not isinstance(case.get(key), (int, float)):
+            return False
+    return True
+
+
 def _device_gate_checks(device: dict, thresholds: dict, expected_pairs: set[tuple[str, str]]) -> tuple[list[str], list[str]]:
     aggregate = device.get("aggregate", {})
     cases = device.get("cases", [])
-    seen_pairs = {
-        (str(case.get("category")), str(case.get("mode")))
-        for case in cases
-        if isinstance(case, dict)
-    }
+    seen_pairs: set[tuple[str, str]] = set()
+    duplicate_pairs: set[tuple[str, str]] = set()
+    incomplete_case_metrics = False
+    unexpected_pairs = False
+    for case in cases:
+        if not isinstance(case, dict):
+            continue
+        pair = (str(case.get("category")), str(case.get("mode")))
+        if pair in seen_pairs:
+            duplicate_pairs.add(pair)
+        seen_pairs.add(pair)
+        if pair not in expected_pairs:
+            unexpected_pairs = True
+            continue
+        if not _case_metrics_complete(case):
+            incomplete_case_metrics = True
 
     pass_checks: list[str] = []
     fail_checks: list[str] = []
 
-    if seen_pairs >= expected_pairs:
+    if _is_placeholder_text(device.get("device_name")):
+        fail_checks.append("device_name_missing_or_placeholder")
+    else:
+        pass_checks.append("device_name_set")
+
+    if _is_placeholder_text(device.get("quantization")):
+        fail_checks.append("quantization_missing_or_placeholder")
+    else:
+        pass_checks.append("quantization_set")
+
+    if seen_pairs == expected_pairs and not duplicate_pairs and not unexpected_pairs:
         pass_checks.append("case_coverage_ok")
     else:
         fail_checks.append("case_coverage_incomplete")
+
+    if incomplete_case_metrics:
+        fail_checks.append("case_metrics_incomplete")
+    else:
+        pass_checks.append("case_metrics_complete")
 
     checks = [
         ("parse_pass_rate", ">=", thresholds["min_parse_pass_rate"]),
